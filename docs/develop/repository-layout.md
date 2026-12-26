@@ -27,6 +27,7 @@ What each folder of the repository holds, the branches, and Open Dental's own re
 | `RdlDesign/` | fyiReporting's RDL report designer (`RdlDesigner.exe`), built in the solution against `RdlEngine/` and `RdlViewer/`; a developer tool, not shipped |
 | `DocumentationBuilder/` | Open Dental's documentation tool: the schema documentation (`OpenDentalDocumentation.xml` and the diff against a previous version), the unit test and the preference documentation; built in the solution against the program; a developer tool, not shipped |
 | `PluginExample/` | Older standalone project, not in the solution filter and not built |
+| `NotePlugins/` | Two optional plug-ins, not shipped and not in the solution: `WisprNotes` (a note window Wispr Flow types into) and `WaveNotes` (a visit recorded and drafted by Wave), with the note code they share in `Shared/` compiled into each; setup in [set-up-the-wisprnotes-plug-in.md](../how-to/set-up-the-wisprnotes-plug-in.md) and [set-up-the-wavenotes-plug-in.md](../how-to/set-up-the-wavenotes-plug-in.md) |
 
 ## Branches
 
