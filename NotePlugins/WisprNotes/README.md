@@ -12,7 +12,7 @@ is a separate, optional plug-in for offices that use Wispr Flow instead.
 ## 1. Before you start
 
 - Open PMS - Dental on .NET 10 (64-bit, Windows 10 or 11), and this repository at the same version to build the plug-in.
-- Wispr Flow on each computer where staff dictate, and **a signed Business Associate Agreement (BAA) with Wispr** before dictating about real
+- **Wispr Flow downloaded and installed** (a separate app, step 5) on each computer where staff dictate, and **a signed Business Associate Agreement (BAA) with Wispr** before dictating about real
   patients (Wispr offers one on its Growth and Enterprise plans; check that it covers your use).
 - Permissions: **Setup** to add the program link and change its settings.
 
@@ -60,12 +60,29 @@ The program link is a row in the database, so it is made once and every computer
 Press **Save**, then close and open Open PMS - Dental on each computer: plug-ins are loaded when the program starts. On that first start the
 plug-in adds its settings (below) to the link, with their defaults.
 
-## 5. Install and set up Wispr Flow (each user, each computer)
+## 5. Download, install and set up Wispr Flow (each user, each computer)
 
-1. Install Wispr Flow from its maker's site and sign in with the practice's account.
-2. In Wispr Flow's settings, **turn off "Improve the model for everyone"**, so dictation is not used to train Wispr's models, and turn on its
+**Wispr Flow is required and is not part of the plug-in or of Open PMS - Dental.** WisprNotes only opens the note window; the speech is turned
+into text by Wispr Flow, a separate app each user must download, install and sign in to. Without it, WisprNotes still works as a plain typing
+window.
+
+1. **Download** Wispr Flow for Windows from its maker's site, <https://wisprflow.ai/downloads> (Windows 10 or 11, 64-bit; check Wispr's
+   system requirements, <https://docs.wisprflow.ai/articles/1036674442-supported-devices-and-system-requirements>). If the site's download
+   button keeps redirecting, Wispr's help gives the direct installer link <https://dl.wisprflow.ai/windows/latest>. The installer is named
+   `WisprFlowInstaller.exe` or `Wispr Flow Setup-v<version>.exe`.
+2. **Install** it: the standard install is for the current Windows user, needs no administrator, and goes to `%LOCALAPPDATA%\WisprFlow`. Each
+   Windows user who dictates installs it under their own account.
+3. **Sign in** with the practice's Wispr account (the plan that has the BAA).
+4. In Wispr Flow's settings, **turn off "Improve the model for everyone"**, so dictation is not used to train Wispr's models, and turn on its
    HIPAA settings if your plan has them.
-3. Note the Wispr Flow hotkey (set in its settings): staff hold it while speaking.
+5. **The hotkey.** Wispr Flow's default dictation shortcut on Windows is **Ctrl + Win**: hold both keys while speaking and let go to finish
+   (push-to-talk). **Ctrl + Win + Space** starts hands-free dictation, which keeps listening until you press the shortcut again.
+6. **To see or change the hotkey:** open Wispr Flow (its icon in the Windows taskbar's notification area, or the Start menu) and go to
+   **Settings** > **General** > **Shortcuts**, then **Change**; in some versions it is **Settings** > **Defaults** > **Change shortcut** (click the
+   pencil icon), or **Help** > **Change shortcuts**. Press the new keys (up to three on Windows). Choose keys that Open PMS - Dental and the
+   office's other programs do not use; another dictation app or a keyboard maker's utility can take over the shortcut. **Reset to default**
+   puts back Ctrl + Win without asking. Wispr's guide: <https://docs.wisprflow.ai/articles/2612050838-supported-unsupported-keyboard-hotkey-shortcuts>.
+7. Tell staff the hotkey each computer uses; the WisprNotes window does not know or change it.
 
 ## 6. Settings
 
@@ -80,7 +97,7 @@ In **Setup** > **Program Links**, double-click **WisprNotes - dictate a note wit
 
 1. Select the patient and press **Dictate note** in the toolbar, or right-click in the Chart's progress notes, **Dictate note (Wispr Flow)...**. If a
    procedure row is selected, it is chosen for the note.
-2. Click in the large box, **hold the Wispr Flow hotkey and speak**; Wispr Flow types the words. Edit as needed. Saying "Subjective: ...
+2. Click in the large box, **hold the Wispr Flow hotkey (by default **Ctrl + Win**) and speak**; Wispr Flow types the words. Edit as needed. Saying "Subjective: ...
    Objective: ... Assessment: ... Plan: ..." and pressing **Format as SOAP** puts each part under its heading.
 3. Choose **Save as Commlog** (with its type) or **Save as Procedure Note** (with the procedure; a locked procedure gets the text appended),
    then **Save**. The note is saved **unsigned**.
@@ -111,7 +128,7 @@ computer, with the program closed. The program link and its settings stay as the
 | "Error loading Plugin" at startup, "built for .NET Framework" | The DLL is an old build for Open Dental (.NET Framework 4.8). Build it from this repository (step 2) |
 | "Error loading Plugin", "32-bit only" or "not a program library" | A wrong or damaged file. Copy the DLL built in step 2 again |
 | "The WisprNotes plug-in hit an error and skipped an action" | Details are in `%LOCALAPPDATA%\WisprNotes\errors.log` on that computer. Why a plug-in was not loaded is in the program's log folder, `%ProgramData%\OpenPMS-Dental\Logger\Plugins` (or `%LOCALAPPDATA%\OpenPMS-Dental\Logger\Plugins`) |
-| Nothing is typed when speaking | Wispr Flow is not running, not signed in, or its hotkey is different: check Wispr Flow. Click in the big box first |
+| Nothing is typed when speaking | Wispr Flow is not running, not signed in, or its hotkey is different (default Ctrl + Win; step 5 shows where to see and change it): check Wispr Flow. Click in the big box first |
 | `?abbr` is not replaced | Check **Expand ?abbreviations** in the window, and that the abbreviation exists for the note's Quick Paste category |
 | The default commlog type is not chosen | The name in **Default commlog type** must match a commlog type's name exactly (case is ignored) |
 
