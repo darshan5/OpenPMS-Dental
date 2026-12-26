@@ -84,6 +84,43 @@ the new one; to stop WaveNotes, set **Enabled** to `0` or clear the key.
 
 Set **Enabled** to `1` last.
 
+### Add or change the API key later
+
+The key can be added, replaced or removed at any time after the plug-in is installed, on any computer of the office, without reinstalling
+anything. You need the **Setup** permission to open Program Links and **Manage High Security Program Properties** to change the key; without
+the second, the key's property window refuses the change.
+
+**Add a key, or replace the current one**
+
+1. In Wave, create the new key with the scopes **sessions:import**, **sessions:read** and **transcripts:read** (step 5). If you are replacing a
+   key, keep the old one working until step 5 below.
+2. In Open PMS - Dental: **Setup** > **Program Links**, double-click **WaveNotes - record a visit with Wave**.
+3. In the link's properties, double-click **API Key**. The box is empty or shows asterisks: the stored key is never shown back.
+4. Paste the new key (no spaces before or after it) and press **Save**, then **Save** in the program link window. The key is stored for the
+   whole office; it is not entered per computer.
+5. Open WaveNotes once (**Record visit** for any patient, then close the window without recording). This first use stores the key encrypted
+   (`osd1$`); until then the key you typed is in the database as plain text, so do it straight away. Then revoke the old key in Wave.
+6. Check **Enabled** is `1` if WaveNotes should be on.
+
+When it takes effect: WaveNotes reads its settings each time someone opens **Record visit**, so the new key is used from the next window
+opened. A window already open keeps the key it opened with until it is closed; a recording waiting to be sent (**Try again**) is sent with
+the key in use when its window was opened. On other computers the program refreshes its program links on its own after a change; if one still
+uses the old key, restart the program there.
+
+There is no **Test** button: a wrong or revoked key shows "Wave did not accept the API key", and a key without a scope shows "The Wave API key
+lacks a permission", when a recording or audio file is sent. To check a new key without recording a visit, send a short audio file with
+**Use audio file...** for a test patient (it uses Wave minutes).
+
+**Remove the key or turn WaveNotes off**
+
+- To pause WaveNotes and keep the key: set **Enabled** to `0`.
+- To remove the key: double-click **API Key**, clear the box and press **Save**. WaveNotes then says "No Wave API key is stored" and stays
+  off. Revoke the key in Wave as well.
+- Deleting the whole program link (Uninstall, below) also deletes the stored key.
+
+**A key that stopped working after the database came from Open Dental**: a key encrypted by Open Dental cannot be read here; the
+property shows that it must be entered again. Enter it as above.
+
 ## 7. How staff use it
 
 1. Select the patient and press **Record visit** in the toolbar (or right-click in the Chart's progress notes, **Record visit (Wave)...**, which shows
